@@ -67,7 +67,7 @@ The `bgpd` daemon runs at startup with a pre-setup configuration file `/etc/quag
 
 * **Route Server**
 
-Run `exabgp` to peer with the neighbors. The current configuration will receive updates from the participants  and broadcast it to the other neighbors.
+Run `exabgp` to peer with neighbors. The current configuration will receive updates from the participants  and broadcast them to the other neighbors.
 
 ``` bash
 $ cd ~/
