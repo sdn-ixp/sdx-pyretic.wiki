@@ -65,7 +65,7 @@ $ sudo ./scripts/ixp-setup.sh start
 
 The `bgpd` daemon runs at startup with a pre-setup configuration file `/etc/quagga/bgpd.conf`. Each participant announces two routes and has two loopback adaptors setup to act as host, each lying in one of the two prefix ranges.
 
-* **Router Server**
+* **Route Server**
 
 Run `exabgp` to peer with the neighbors. The current configuration will receive updates from the participants  and broadcast it to the other neighbors.
 
