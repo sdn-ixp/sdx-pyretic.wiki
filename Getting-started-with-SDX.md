@@ -76,7 +76,7 @@ $ cd ./exabgp/sbin
 $ ./exabgp --env ~/exabgp/etc/exabgp/exabgp.env ~/exabgp/etc/exabgp/rs/exabgp-rs.conf
 ```
 
-Once the VMs are setup, you can see that the participants have started sharing routes information with each other. You can check that by running `route -n` on any of the participants' routers.
+Once the VMs are setup, you can see that the participants have started sharing routes information with each other. You can check that by running `route -n` on any of the participants' router.
 
 ### Simple Ping Test
 
