@@ -86,6 +86,6 @@ From participant Router A, run ping test for the Router B.
 $ ping -I 100.0.0.1 120.0.0.1
 ```
 
-If everything is setup correctly, you seen ping replies coming back from Router B. 
+If everything is setup correctly, you will see ping replies coming back from Router B. 
 
 ### Thank you for using SDX testbed!
