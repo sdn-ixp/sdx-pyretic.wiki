@@ -16,7 +16,7 @@ Note: The username and password for the VMs are: `sdx`
 
 ### SDX Topology
 
-![SDX topology](sdx-architecture.png)
+![SDX topology](https://drive.google.com/file/d/0BwBOjS-BB7gkVnhnZWJ4NmNaR0E/edit?usp=sharing)
 
 ### Running the Virtual Machines
 
