@@ -1,4 +1,4 @@
-### SDX Installation Steps:
+### SDX Installation Steps
 
 * Download the Virtual Machines.
 
