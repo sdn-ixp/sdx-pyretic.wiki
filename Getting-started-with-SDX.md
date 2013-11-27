@@ -2,7 +2,7 @@
 
 * Download the Virtual Machines.
 
-``` sh
+``` bash
 $ cd ~/
 $ wget http://sites.noise.gatech.edu/~shahbaz/sdx-testbed.zip
 $ unzip sdx-testbed.zip
@@ -26,7 +26,7 @@ SDX testbed consists of seven VMs:
 
 Each VM is provided with a script `ixp-setup.sh`. After starting the VMs, make sure to it on all the VMs to set the interfaces according to the topology shown above:
 
-``` sh
+``` bash
 $ sudo ~/scripts/ixp-setup.sh start
 ```
 
@@ -35,7 +35,7 @@ $ sudo ~/scripts/ixp-setup.sh start
 1. run the `ixp-setup.sh` script, as mentioned above.
 2. as an example, start mac_learner
 
-``` sh
+``` bash
 $ cd ~/
 $ sudo ./scripts/ixp-setup.sh start
 $ cd ~/pyretic
@@ -46,7 +46,7 @@ $ ./pyretic.py pyretic.modules.mac_learner
 
 Run the `ixp-setup.sh` script, as follows:
 
-``` sh
+``` bash
 $ cd ~/
 $ sudo ./scripts/ixp-setup.sh stop
 $ sudo ./scripts/ixp-setup.sh start
@@ -58,7 +58,7 @@ This will set the interfaces and start the Open vSwitch.
 
 In each participant VM (i.e., Router A, B, C1 and C2),  run the `ixp-setup.sh` script, as mentioned above:
 
-``` sh
+``` bash
 $ cd ~/
 $ sudo ./scripts/ixp-setup.sh start
 ```
@@ -69,7 +69,7 @@ The `bgpd` daemon runs at startup with a pre-setup configuration file `/etc/quag
 
 Run `exabgp` to peer with the neighbors. The current configuration will receive updates from the participants  and broadcast it to the other neighbors.
 
-``` sd
+``` bash
 $ cd ~/
 $ sudo ./scripts/ixp-setup.sh start
 $ cd ./exabgp/sbin
@@ -82,7 +82,7 @@ Once the VMs are setup, you can see that the participants have started sharing r
 
 From participant Router A, run ping test for the Router B.
 
-``` sh
+``` bash
 $ ping -I 100.0.0.1 120.0.0.1
 ```
 
