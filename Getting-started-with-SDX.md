@@ -24,7 +24,7 @@ SDX testbed consists of seven VMs:
 
 `Route Server, SDX Controller, Virtual Switch, Router A, Router B, Router C1, Router C2`
 
-Each VM is provided with a script `ixp-setup.sh`. After starting the VMs, make sure to it on all the VMs to set the interfaces according to the topology shown above:
+Each VM is provided with a script `ixp-setup.sh`. After starting the VMs, make sure that you run it on all the VMs to set the interfaces according to the topology shown above:
 
 ``` bash
 $ sudo ~/scripts/ixp-setup.sh start
