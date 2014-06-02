@@ -7,6 +7,75 @@ The setup consists of 3 participants (participating ASes) A, B and C. These part
 
 `Router A1, Router B1, Router C1, and Router C2`
 
+These routers are running zebra and bgp daemons of the `Quagga` routing engine. We've used `MiniNext` emulation tool to create this topology.
+
+Visit the following sites to learn more about `Mininet`, `MiniNext` and `Quagga` projects: 
+
+* [Mininet](http://mininet.org)
+* [MiniNext](https://github.com/USC-NSL/miniNeXT)
+* [Quagga](http://www.nongnu.org/quagga/)
+
+
+
+## Using MiniNext
+
+In our experimental setup we need participant routers running a routing engine to exchange BGP paths. Running a routing engine requires a filesystem which is not supported for `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
+
+For our example, the MiniNext script is described in `/examples/sigcomm14_mininet/data_plane/sdx_mininext.py`.
+In `Mininext` each host is setup as follows:
+
+``` python
+"Set Quagga service configuration for this node"
+            quaggaSvcConfig = \
+            { 'quaggaConfigPath' : scriptdir + '/quaggacfgs/' + host.name }
+
+            "Add services to the list for handling by service helper"
+            services = {}
+            services[quaggaSvc] = quaggaSvcConfig
+            "Create an instance of a host, called a quaggaContainer"
+            quaggaContainer = self.addHost( name=host.name,
+                                            ip=host.ip,
+					    mac=host.mac,
+                                            services=services,
+                                            privateLogDir=True,
+                                            privateRunDir=True,
+                                            inMountNamespace=True,
+                                            inPIDNamespace=True)
+            "Attach the quaggaContainer to the IXP Fabric Switch"
+            self.addLink( quaggaContainer, ixpfabric , port2=host.port)
+```
+
+Interfaces for each of the participating routers are configured as follows:
+
+``` python
+print "Configuring participating ASs\n\n"
+    for host in hosts:
+	if host.name=='a1':
+		host.cmdPrint('sudo ifconfig lo:1 100.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig lo:2 100.0.0.2 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig lo:110 110.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig -a')  
+	if host.name=='b1':
+		host.cmdPrint('sudo ifconfig lo:140 140.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig lo:150 150.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig -a')  
+	if host.name=='c1':
+		host.cmdPrint('sudo ifconfig lo:140 140.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig lo:150 150.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig -a')  
+	if host.name=='c2':
+		host.cmdPrint('sudo ifconfig lo:140 140.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig lo:150 150.0.0.1 netmask 255.255.255.0 up')
+		host.cmdPrint('sudo ifconfig -a') 
+
+```
+
+SDX route server (based on ExaBGP) runs in the root namespace. We need to create an interface in the root namespace itself and connect it with SDX switch. 
+
+``` python
+connectToRootNS( net, switch,'172.0.255.254/16', [ '172.0.0.0/16' ] )
+```
+
 ## Setup Steps
 
 Start 3 separate consoles on the controller VM
