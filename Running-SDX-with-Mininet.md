@@ -24,7 +24,7 @@ The experiment needs two types of configurations: the control plane (SDX control
 
 The control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide each participant's information to the SDX controller. 
 
-In this example, participant `A` has outbound policies as defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+In this example, participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'A')
