@@ -3,13 +3,13 @@
 ![Experimental Setup]
 (https://docs.google.com/drawings/d/1aO6wxbl6jv7nfOHl8kKbb7I3vJYeWRar4Yv_6uYGeSE/pub?w=808&h=579)
 
-The setup consists of 3 participants (participating ASes) A, B and C. These participants have following routers:
+The setup consists of 3 participants (participating ASes) A, B and C. These participants have the following routers:
 
 `Router A1, Router B1, Router C1, and Router C2`
 
-These routers are running zebra and bgp daemons of the `Quagga` routing engine. We've used `MiniNext` emulation tool to create this topology.
+These routers are running the zebra and bgpd daemons, part of the `Quagga` routing engine. We've used the `MiniNext` emulation tool to create this topology.
 
-Visit the following sites to learn more about `Mininet`, `MiniNext` and `Quagga` projects: 
+Visit the following sites to learn more about `Mininet`, `MiniNext`, and `Quagga` projects: 
 
 * [Mininet](http://mininet.org)
 * [MiniNext](https://github.com/USC-NSL/miniNeXT)
@@ -18,13 +18,13 @@ Visit the following sites to learn more about `Mininet`, `MiniNext` and `Quagga`
 
 ## Configuring the Setup
 
-The experiment needs two types of configurations; control plane (SDX controller), and data plane (Mininet topology). 
+The experiment needs two types of configurations: the control plane (SDX controller), and the data plane (Mininet topology). 
 
 * **Control Plane Configurations**
 
-Control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide participant's information to the SDX controller. 
+The control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide each participant's information to the SDX controller. 
 
-In this example participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+In this example, participant `A` has outbound policies as defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'A')
@@ -36,7 +36,7 @@ final_policy= (
               )
 ```
 
-Participant `C` has inbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+Participant `C` has inbound policies as defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'C')
@@ -51,10 +51,10 @@ Participant `B` has no policy.
 
 * **Data Plane Configurations**
 
-In our experimental setup we need edge routers running a routing engine to exchange BGP paths. Running a routing engine requires a filesystem which is not supported for the `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
+In our experimental setup, we need edge routers running a routing engine to exchange BGP paths. Running a routing engine requires a particular filesystem that is not supported for the `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
 
 For our example, the MiniNext script is described in `/examples/sigcomm14_mininet/data_plane/sdx_mininext.py`.
-In `Mininext` each host is setup as follows:
+In `Mininext`, each host is set up as follows:
 
 ``` python
 "Set Quagga service configuration for this node"
@@ -102,7 +102,7 @@ print "Configuring participating ASs\n\n"
 
 ```
 
-SDX route server (based on ExaBGP) runs in the root namespace. We need to create an interface in the root namespace itself and connect it with SDX switch. 
+The SDX route server (which is based on ExaBGP) runs in the root namespace. We need to create an interface in the root namespace itself and connect it with the SDX switch. 
 
 ``` python
 connectToRootNS( net, switch,'172.0.255.254/16', [ '172.0.0.0/16' ] )
@@ -137,9 +137,9 @@ Launch the mininet script
 ``` bash
 mininet@Controller:~$ ~/scripts/sdx-setup.sh mininet
 ```
-Launches emulation of 3 SDX participants connected to SDX. Participant “C” has two ports at the SDX
+this command launches emulation of 3 SDX participants connected to SDX. Participant “C” has two ports at the SDX
 
-Start the xterm for each SDX participant
+Start the xterm for each SDX participant:
 ``` bash
 mininet> xterm a1 
 mininet> xterm b1
@@ -168,13 +168,13 @@ mininet> a1 route -n
 
 ## Test SDX Policies
 
-On host “b1”, “c1”, & “c2” run the nc to listen for telnet connections. We’ll test for port numbers, 80, 4321, and 4322
+On host “b1”, “c1”, & “c2”, run nc to listen for telnet connections. We’ll test for port numbers, 80, 4321, and 4322
 ``` bash
 root@mininet-vm:~# sudo nc -l 140.0.0.1 <port#>
 ```
 
-On host “a1” run the telnet to test for connectivity. We’ll test for port numbers, 80, 4321, and 4322.
+On host “a1”, run telnet to test for connectivity. We’ll test for port numbers, 80, 4321, and 4322.
 ``` bash
 root@mininet-vm:~# sudo telnet -b 100.0.0.1 140.0.0.1 <port#>
 ```
-You should receive connections for port 80 on “b1”, 4321 on “c1”, and 4322 on “c2” respectively
+You should receive connections for port 80 on “b1”, 4321 on “c1”, and 4322 on “c2”, respectively.
