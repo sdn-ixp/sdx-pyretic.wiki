@@ -16,10 +16,42 @@ Visit the following sites to learn more about `Mininet`, `MiniNext` and `Quagga`
 * [Quagga](http://www.nongnu.org/quagga/)
 
 
+## Configuring the Setup
 
-## Using MiniNext
+The experiment needs two types of configurations; control plane (SDX controller), and data plane (Mininet topology). 
 
-In our experimental setup we need participant routers running a routing engine to exchange BGP paths. Running a routing engine requires a filesystem which is not supported for `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
+* **Control Plane Configurations**
+
+Control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide participant's information to the SDX controller. 
+
+In this example participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+
+``` python
+prefixes_announced=bgp_get_announced_routes(sdx,'A')
+final_policy= (
+		  (match(dstport=80) >> sdx.fwd(participant.peers['B']))+
+                  (match(dstport=4321) >> sdx.fwd(participant.peers['C']))+
+                  (match(dstport=4322) >> sdx.fwd(participant.peers['C']))+
+                  (match_prefixes_set(set(prefixes_announced)) >> sdx.fwd(participant.phys_ports[0]))
+              )
+```
+
+Participant `C` has inbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+
+``` python
+prefixes_announced=bgp_get_announced_routes(sdx,'C')
+final_policy= (
+		  (match(dstport=4321) >> sdx.fwd(participant.phys_ports[0]))+
+                  (match(dstport=4322) >> sdx.fwd(participant.phys_ports[1]))
+              )
+```
+
+Participant `B` has no policy.
+
+
+* **Data Plane Configurations**
+
+In our experimental setup we need edge routers running a routing engine to exchange BGP paths. Running a routing engine requires a filesystem which is not supported for the `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
 
 For our example, the MiniNext script is described in `/examples/sigcomm14_mininet/data_plane/sdx_mininext.py`.
 In `Mininext` each host is setup as follows:
