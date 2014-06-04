@@ -24,7 +24,7 @@ The experiment needs two types of configurations: the control plane (SDX control
 
 The control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide each participant's information to the SDX controller. 
 
-In this example, participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+In this example, participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_A.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'A')
@@ -110,34 +110,41 @@ connectToRootNS( net, switch,'172.0.255.254/16', [ '172.0.0.0/16' ] )
 
 ## Setup Steps
 
-Start 3 separate consoles on the controller VM
+You'll need to run the script `sdx-setup.sh` to run the experiment. This script is located in the directory, `~/pyretic/pyretic/sdx/scripts`. 
+
+
+Start 3 separate consoles on the controller VM one for each SDX controller, mininet CLI, and ExaBGP. 
+
 * **Console 1**
 
-Initialize the controller configurations. Sample command: sdx-setup.sh init <application-name>
+Initialize the controller configurations. 
 
 ``` bash
-mininet@Controller:~$ ~/scripts/sdx-setup.sh init sigcomm14_mininet
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh init sigcomm14_mininet
 ```
 
-Clear the existing rib files for all the participants
+Here `sigcomm14_mininet` is the name of the application we are running. It is defined in the examples directory, `/home/mininet/pyretic/pyretic/sdx/examples/`. 
+
+
+Clear the existing rib files for all the participants.
 
 ``` bash
-mininet@Controller:~$ ~/scripts/sdx-setup.sh clearrib
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh clearrib
 ``` 
 
-Start the SDX controller
+Start the SDX controller.
 ``` bash
-mininet@Controller:~$ ~/scripts/sdx-setup.sh pyretic
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh pyretic
 ```
 
 
 * **Console 2** 
 
-Launch the mininet script
+Launch the mininet script.
 ``` bash
-mininet@Controller:~$ ~/scripts/sdx-setup.sh mininet
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh mininet sigcomm14_mininet
 ```
-this command launches emulation of 3 SDX participants connected to SDX. Participant “C” has two ports at the SDX
+This command launches emulation of 3 SDX participants connected to SDX. Note that participant “C” has two ports connected at the SDX switch.
 
 Start the xterm for each SDX participant:
 ``` bash
@@ -149,26 +156,22 @@ mininet> xterm c2
 
 * **Console 3** 
 
-Launch the SDX’s route server
+Launch the SDX’s route server.
 ``` bash
-mininet@Controller:~$ ~/scripts/sdx-setup.sh exabgp
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh exabgp
 ```
 
 ## Sanity Checks
 
-Check if participants were able to establish session with the route server. For each host (xterm), run
-``` bash
-root@mininet-vm:~# sudo watch vtysh -c \"show bgp neighbors\"
-```
 
-Check if participants received the routes from route server (shown for a1)
+Check if participants received the routes from route server (shown for a1).
 ``` bash
 mininet> a1 route -n
 ```
 
 ## Test SDX Policies
 
-On host “b1”, “c1”, & “c2”, run nc to listen for telnet connections. We’ll test for port numbers, 80, 4321, and 4322
+On host “b1”, “c1”, & “c2”, run nc to listen for telnet connections. We’ll test for port numbers, 80, 4321, and 4322.
 ``` bash
 root@mininet-vm:~# sudo nc -l 140.0.0.1 <port#>
 ```
