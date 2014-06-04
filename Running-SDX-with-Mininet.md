@@ -148,10 +148,7 @@ This command launches emulation of 3 SDX participants connected to SDX. Note tha
 
 Start the xterm for each SDX participant:
 ``` bash
-mininet> xterm a1 
-mininet> xterm b1
-mininet> xterm c1
-mininet> xterm c2
+mininet> xterm a1 b1 c1 c2 
 ```
 
 * **Console 3** 
