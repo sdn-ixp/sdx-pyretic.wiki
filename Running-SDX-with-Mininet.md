@@ -168,13 +168,24 @@ mininet> a1 route -n
 
 ## Test SDX Policies
 
-On host “b1”, “c1”, & “c2”, run nc to listen for telnet connections. We’ll test for port numbers, 80, 4321, and 4322.
+On hosts “b1”, “c1”, & “c2”, run nc to listen for telnet connections. We'll test for the port numbers, 80, 4321, and 4322.
 ``` bash
 root@mininet-vm:~# sudo nc -l 140.0.0.1 <port#>
 ```
 
-On host “a1”, run telnet to test for connectivity. We’ll test for port numbers, 80, 4321, and 4322.
+On host “a1”, run telnet to test for connectivity. We'll test for port numbers, 80, 4321, and 4322.
 ``` bash
 root@mininet-vm:~# sudo telnet -b 100.0.0.1 140.0.0.1 <port#>
 ```
 You should receive connections for port 80 on “b1”, 4321 on “c1”, and 4322 on “c2”, respectively.
+
+Similarly you can also use Iperf to test this setup. On hosts “b1”, “c1”, & “c2”, start the Iperf server. We'll test for same set of ports as above. 
+``` bash
+root@mininet-vm:~# iperf -s -B 140.0.0.1 -p <port#>
+```
+
+On host “a1”, run the Iperf client to test for bidirectional connectivity. 
+``` bash
+root@mininet-vm:~# iperf -c 140.0.0.1 -B 100.0.0.1 -p <port#> -t 2
+```
+You should make similar observations as above.
