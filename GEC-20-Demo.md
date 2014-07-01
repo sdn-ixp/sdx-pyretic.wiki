@@ -24,7 +24,7 @@ The experiment needs two types of configurations: the control plane (SDX control
 
 The control plane configuration involves defining participant's policies, configuring `bgp.conf` for SDX's route server (based on ExaBGP), configuring 'sdx_global.cfg' to provide each participant's information to the SDX controller. 
 
-In this example, participant `A` has outbound policies defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_A.py` as: 
+In this example, participant `A` has outbound policies defined in `/examples/gec20_demo/control_plane/participant_policies/participant_A.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'A')
@@ -36,7 +36,7 @@ final_policy= (
               )
 ```
 
-Participant `C` has inbound policies as defined in `/examples/sigcomm14_mininet/control_plane/participant_policies/participant_C.py` as: 
+Participant `C` has inbound policies as defined in `/examples/gec20_demo/control_plane/participant_policies/participant_C.py` as: 
 
 ``` python
 prefixes_announced=bgp_get_announced_routes(sdx,'C')
@@ -53,7 +53,7 @@ Participant `B` has no policy.
 
 In our experimental setup, we need edge routers running a routing engine to exchange BGP paths. Running a routing engine requires a particular filesystem that is not supported for the `Mininet` nodes. `MiniNext` enables filesystem for its nodes enabling emulation of legacy switches, routers etc. 
 
-For our example, the MiniNext script is described in `/examples/sigcomm14_mininet/data_plane/sdx_mininext.py`.
+For our example, the MiniNext script is described in `/examples/gec20_demo/data_plane/sdx_mininext.py`.
 In `Mininext`, each host is set up as follows:
 
 ``` python
@@ -120,10 +120,10 @@ Start 3 separate consoles on the controller VM one for each SDX controller, mini
 Initialize the controller configurations. 
 
 ``` bash
-mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh init sigcomm14_mininet
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh init gec20_demo
 ```
 
-Here `sigcomm14_mininet` is the name of the application we are running. It is defined in the examples directory, `/home/mininet/pyretic/pyretic/sdx/examples/`. 
+Here `gec20_demo` is the name of the application we are running. It is defined in the examples directory, `/home/mininet/pyretic/pyretic/sdx/examples/`. 
 
 
 Clear the existing rib files for all the participants.
@@ -142,7 +142,7 @@ mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh pyretic
 
 Launch the mininet script.
 ``` bash
-mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh mininet sigcomm14_mininet
+mininet@mininet-vm:~/pyretic/pyretic/sdx/scripts$ ./sdx-setup.sh mininet gec20_demo
 ```
 This command launches emulation of 3 SDX participants connected to SDX. Note that participant “C” has two ports connected at the SDX switch.
 
