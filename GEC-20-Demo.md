@@ -110,7 +110,7 @@ connectToRootNS( net, switch,'172.0.255.254/16', [ '172.0.0.0/16' ] )
 
 ## Setup Steps
 
-You'll need to run the script `sdx-setup.sh` to run the experiment. This script is located in the directory, `~/pyretic/pyretic/sdx/scripts`. 
+You'll need the script `sdx-setup.sh` to run the experiment. This script is located in the directory, `~/pyretic/pyretic/sdx/scripts`. 
 
 
 Start 3 separate consoles on the controller VM one for each SDX controller, mininet CLI, and ExaBGP. 
