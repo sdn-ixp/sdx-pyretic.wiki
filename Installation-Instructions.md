@@ -44,6 +44,5 @@ or
 ~/pyretic/pyretic$ git clone https://github.com/sdn-ixp/sdx.git
 ``` 
 
-
 This completes SDX's installation. Try to follow the instructions provided [here] (https://github.com/sdn-ixp/sdx-platform/wiki/GEC-20-Demo) to test your SDX setup. 
 
