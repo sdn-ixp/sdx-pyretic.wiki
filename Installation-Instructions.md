@@ -8,7 +8,7 @@ Follow the following steps to get started with Mininext:
 ``` shell
 ~$ git clone https://github.com/USC-NSL/miniNExT-devel.git
 ```
-* Refer the installation instructions provided [here] (https://github.com/USC-NSL/miniNExT-devel/blob/master/INSTALL). 
+* Refer to the installation instructions [here] (https://github.com/USC-NSL/miniNExT-devel/blob/master/INSTALL). 
 
 * Install Dependencies, `sudo apt-get install mininet help2man python-setuptools`.
 
