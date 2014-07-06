@@ -4,9 +4,9 @@ In our experimental setup, we need edge routers running a routing engine to exch
 
 Follow the following steps to get started with Mininext:
 
-* Start your VM and clone this [Github repo] (https://github.com/USC-NSL/miniNExT-devel). 
+* Start your VM and clone this [Github repo] (https://github.com/USC-NSL/miniNExT). 
 ``` shell
-~$ git clone https://github.com/USC-NSL/miniNExT-devel.git
+~$ git clone https://github.com/USC-NSL/miniNExT.git
 ```
 * Refer to the installation instructions [here] (https://github.com/USC-NSL/miniNExT-devel/blob/master/INSTALL). 
 
