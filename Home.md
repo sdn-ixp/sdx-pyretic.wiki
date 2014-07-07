@@ -1,5 +1,5 @@
-Welcome to the SDX wiki.
+**Installing SDX**
 
-The current instructions for installing and running SDX are in an assignment for the Coursera SDN class.  Please find those instructions [here](http://goo.gl/oIqVTA).  
+**The current instructions for installing and running SDX are in an assignment for the Coursera SDN class.  Please find those instructions [here](http://goo.gl/oIqVTA).  **
 
 We will migrate these instructions back to this page shortly.
