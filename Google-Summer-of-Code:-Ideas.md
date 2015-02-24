@@ -4,7 +4,7 @@
 * [Russ Clark (Georgia Tech)](http://www.cc.gatech.edu/fac/Russell.Clark/)
 * [Nick Feamster (Princeton)](http://www.cs.princeton.edu/~feamster/)
 * [Arpit Gupta (Princeton)](http://www.cs.princeton.edu/~arpitg/)
-* [Jennifer Rexford (Princeton)](http://www.cs.princeton.edu/~rexford/)
+* [Jennifer Rexford (Princeton)](http://www.cs.princeton.edu/~jrex/)
 * [Laurent Vanbever (ETH Zurich)](http://vanbever.eu/)
 
 ## Overview
