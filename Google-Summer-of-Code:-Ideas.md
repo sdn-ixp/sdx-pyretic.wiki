@@ -49,3 +49,42 @@ Currently, the Pyretic-based SDX controller works for a single IXP switch; in pr
   1. Frenetic
   2. SDX Codebase
 
+### SDX Applications
+
+#### Congestion and Resource Management at SDX:
+Certain access ISPs are currently interested in congestion management problems using SDX,  such as how to make sure traffic from (say) Netflix is sufficiently isolated, performance-wise, so that it doesn’t clobber the other traffic on ports. One possible solution to this problem is to dedicate virtual ports for each participant at the IXP and apply traffic shaping on those ports. One challenge is to make sure that this virtual-port based solution scales in terms of number of flow rules and compilation time. As part of GSOC, a student could explore the congestion and resource management problem at the SDX and eventually implement the virtual-port based solution for it. 
+*Mentor: Nick Feamster & Arpit Gupta
+*Difficulty: medium
+*Programming languages: Python.
+*Recommended reading:
+  1. SDX Codebase
+
+### DDoS attack mitigation at SDX:
+DDoS attacks are prevalent in the Internet. When a service is under a DDoS attack, it is often debilitated. Such a practice risks unavailability, loss of revenue and reputation, and even legal claims for undelivered services. We need more proactive solutions to DDoS defense. The SDX can play an important role in blocking the attack traffic upstream before it enters the victim’s network. Such a solution requires (1) developing a traffic monitoring module which triggers identification of such attacks; (2) identifying the most specific attack traffic to ensure that we only block the attack traffic; (3) applying an authorization framework to commandeer the attack traffic on behalf of victim’s network, which might permit authorization to either drop or redirect to traffic scrubbers, the attack traffic destined to victim’s network.  As part of GSOC, a student could explore the DDoS attack mitigation problem at SDX.
+* Mentor: Nick Feamster & Arpit Gupta
+* Difficulty: medium
+* Programming languages: Python.
+* Recommended reading:
+  1. DDoS related talks
+  2. SDX Codebase
+
+#### Wide-area server load balancing at SDX:
+Content providers balance client requests across clusters of servers by manipulating the domain name system (DNS). Each service has a single domain name (e.g., http: //www.example.com/) that resolves to multiple IP addresses for different backend servers. When a client’s local DNS server issues a DNS request, the service’s authoritative DNS server returns an IP address that appropriately balances load. Unfortunately, using DNS for server selection has several limitations. Instead, a content provider could assign a single anycast IP address for a service and rewrite the destination addresses of client requests in the middle of the network (e.g., at exchange points). SDX controller could announce anycast prefixes and rewrite the destination IP address to match the chosen hosting location based on any fields in the packet header. As part of GSOC, a student could explore the problem of wide-area server load balancing with SDX and port Niagara load balancer to SDX. 
+* Mentor: Jennifer Rexford
+* Difficulty: medium
+* Programming languages: Python.
+* Recommended reading:
+  1. Niagara Load Balancer
+  2. SDX Codebase
+
+
+### SDX Deployments
+
+#### SDX over different hardware switches:
+We have been experimenting using SDX controller to control different hardware switches. We want to continue this exploration to (1) identify switches best suited to SDX’s requirements, (2) benchmark performance of various SDX applications over different hardware switches, and (3) create stress tests for various SDX applications over physical switches, in addition to existing software switches such as Open vSwitch.
+* Mentor: Russ Clark
+* Difficulty: medium
+* Programming languages: Python.
+* Recommended reading:
+   1. SDX Codebase
+
