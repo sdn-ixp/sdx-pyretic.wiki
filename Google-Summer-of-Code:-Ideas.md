@@ -67,7 +67,8 @@ DDoS attacks are prevalent in the Internet. When a service is under a DDoS attac
 * Programming languages: Python
 * Recommended reading:
   1. [DDoS related talks](https://www.dropbox.com/s/3h7qau0lt391c2e/nanog63-security-nup.pdf?dl=0)
-  2. [SDX Codebase](https://github.com/sdn-ixp/sdx)
+  2. [S-Flow for DoS Mitigation using Resonance (Kinetic)] (http://blog.sflow.com/2013/08/frenetic-pyretic-and-resonance.html)
+  3. [SDX Codebase](https://github.com/sdn-ixp/sdx)
 
 #### Wide-area server load balancing at SDX:
 Content providers balance client requests across clusters of servers by manipulating the domain name system (DNS). Each service has a single domain name (e.g., http: //www.example.com/) that resolves to multiple IP addresses for different backend servers. When a client’s local DNS server issues a DNS request, the service’s authoritative DNS server returns an IP address that appropriately balances load. Unfortunately, using DNS for server selection has several limitations. Instead, a content provider could assign a single anycast IP address for a service and rewrite the destination addresses of client requests in the middle of the network (e.g., at exchange points). SDX controller could announce anycast prefixes and rewrite the destination IP address to match the chosen hosting location based on any fields in the packet header. As part of GSOC, a student could explore the problem of wide-area server load balancing with SDX and port Niagara load balancer to SDX. 
