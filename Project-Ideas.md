@@ -1,4 +1,4 @@
-#Software Defined Internet Exchange Point: Google Summer of Code
+#Software Defined Internet Exchange Point: Project Ideas
 
 ## Mentors
 * [Russ Clark (Georgia Tech)](http://www.cc.gatech.edu/fac/Russell.Clark/)
