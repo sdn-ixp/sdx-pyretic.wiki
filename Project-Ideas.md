@@ -1,4 +1,4 @@
-#Software Defined Internet Exchange Point: Project Ideas
+#Project Ideas: Software Defined Internet Exchange Point
 
 ## Mentors
 * [Russ Clark (Georgia Tech)](http://www.cc.gatech.edu/fac/Russell.Clark/)
